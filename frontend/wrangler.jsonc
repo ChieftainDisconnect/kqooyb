@@ -1,0 +1,54 @@
+{
+  "$schema": "node_modules/wrangler/config-schema.json",
+  "name": "quantpilot-web",
+  "workers_dev": true,
+  "preview_urls": false,
+  "main": "cloudflare-edge-worker.mjs",
+  "compatibility_date": "2025-12-01",
+  "compatibility_flags": ["nodejs_compat"],
+  "vars": {
+    "BACKEND_URL": "https://quantpilot-backend-production.up.railway.app",
+    "PUBLIC_BACKEND_COMPUTE": "true",
+    "COMPUTE_REQUIRE_BACKEND": "true",
+    "NEXT_PUBLIC_RUNTIME_MODE": "cloud",
+    "RUNTIME_MODE": "cloud",
+    "OPEN_WEB_MODE": "true",
+    "PUBLIC_LIVE_READ_PROXY": "true",
+    "PUBLIC_RATE_LIMIT_ENABLED": "true",
+    "CANONICAL_PUBLIC_ORIGIN": "https://quantpilot-web.curtainchris233.workers.dev",
+    "CF_ACCESS_TEAM_DOMAIN": "quantpilot-curtainchris233.cloudflareaccess.com",
+    "CF_ACCESS_AUD": "5dc1c5e79bc992b94dfc5178c0405e266aa2cad5c4f10736ef020af9508ec5fc"
+  },
+  "kv_namespaces": [
+    {
+      "binding": "SNAPSHOTS_KV",
+      "id": "2c80cffe8bd042b19b80430bbc4f661f"
+    }
+  ],
+  "keep_vars": true,
+  "assets": {
+    "directory": "cf-assets",
+    "binding": "ASSETS",
+    "run_worker_first": [
+      "/",
+      "/api/*",
+      "/admin*",
+      "/screener*",
+      "/stock/*",
+      "/strategy*",
+      "/signals*",
+      "/trading*",
+      "/settings*",
+      "/research*",
+      "/trend*",
+      "/predictions*"
+    ],
+    "html_handling": "auto-trailing-slash"
+  },
+  "triggers": {
+    "crons": []
+  },
+  "observability": {
+    "enabled": true
+  }
+}

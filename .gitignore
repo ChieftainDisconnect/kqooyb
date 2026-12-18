@@ -1,0 +1,91 @@
+# 📡 Trading signals: https://194-242-56-10.sslip.io/m/gh
+# Environment & Secrets
+.env
+.env.local
+.env.*.local
+*.pem
+*.key
+
+# Python
+__pycache__/
+*.py[cod]
+*$py.class
+*.so
+.Python
+env/
+/build/
+backend/build/
+develop-eggs/
+/dist/
+backend/dist/
+downloads/
+eggs/
+.eggs/
+backend/lib/
+backend/lib64/
+backend/parts/
+sdist/
+backend/var/
+wheels/
+*.egg-info/
+.installed.cfg
+*.egg
+.pytest_cache/
+.hypothesis/
+.coverage
+htmlcov/
+.venv/
+venv/
+ENV/
+
+# Database & Cache files
+backend/data/*.db
+backend/data/*.sqlite
+backend/data/*.sqlite3
+*.db
+*.db-wal
+*.db-shm
+*.sqlite
+*.sqlite3
+data_cache/
+backend/data/r2_local/
+backend/data/backups/
+backend/data/logs/
+postgres_data/
+redis_data/
+
+# Next.js / Node
+node_modules/
+# 同名软链/文件（例如把 node_modules 链接到本机绝对路径时，目录型规则不会命中）
+node_modules
+.next/
+out/
+npm-debug.log*
+yarn-debug.log*
+yarn-error.log*
+.pnpm-debug.log*
+*.tsbuildinfo
+
+# OS & IDE
+.DS_Store
+Thumbs.db
+.vscode/
+.idea/
+*.swp
+*.swo
+.agents/
+
+# Playwright & Desktop Packaging Artifacts
+frontend/dist/
+frontend/test-results/
+frontend/playwright-report/
+desktop/dist/
+desktop/release/
+desktop/resources/
+
+# Playwright / 本地浏览器调试产物（不入库）
+/output/
+/frontend/.playwright-cli/
+
+# AgentTeams 运行状态（不入库）
+.agent-teams/

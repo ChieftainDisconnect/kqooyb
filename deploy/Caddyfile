@@ -1,0 +1,35 @@
+# QuantPilot AI v3.0 — Caddy v2 Reverse Proxy Configuration
+# Set DOMAIN in `.env` (e.g. DOMAIN=quantpilot.example.com) for automatic Let's Encrypt TLS.
+# Defaults to :80 (plain HTTP) when DOMAIN is unset.
+
+{$DOMAIN::80} {
+	encode zstd gzip
+
+	header {
+		-Server
+		Strict-Transport-Security "max-age=63072000; includeSubDomains; preload"
+		X-Content-Type-Options "nosniff"
+		X-Frame-Options "DENY"
+		Referrer-Policy "strict-origin-when-cross-origin"
+		Permissions-Policy "camera=(), microphone=(), geolocation=(), payment=(), usb=()"
+		# Enforced per-request nonce Content-Security-Policy is emitted by frontend/src/middleware.ts
+	}
+
+	# Lightweight backend health endpoint for external uptime probes
+	handle /healthz {
+		reverse_proxy backend:8000 {
+			header_up Host {upstream_hostport}
+			header_up X-Real-IP {remote_host}
+		}
+	}
+
+	# All application pages, Better Auth, Next.js BFF (/api/qp/*)
+	# are served through the Next.js standalone server.
+	handle {
+		reverse_proxy frontend:3000 {
+			header_up Host {host}
+			header_up X-Real-IP {remote_host}
+			header_up X-Forwarded-Proto {scheme}
+		}
+	}
+}
